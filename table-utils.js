@@ -61,3 +61,23 @@ window.KunkunTables = {
     }).map(({ record }) => record);
   }
 };
+
+window.KunkunTables.formatW = function (n) {
+  if (n === null || n === undefined || n === '') return '';
+  n = Number(n);
+  if (!isFinite(n)) return String(n);
+  if (Math.abs(n) >= 10000) {
+    var v = Math.round(n / 100) / 100;
+    return String(v).replace(/\.0+$/, '') + 'W';
+  }
+  return String(n);
+};
+window.KunkunTables.parseW = function (s) {
+  s = String(s === null || s === undefined ? '' : s).trim().replace(/,/g, '');
+  if (!s) return null;
+  var m = s.match(/^([0-9]+(?:\.[0-9]+)?)\s*([Ww万]?)$/);
+  if (!m) return null;
+  var v = Number(m[1]);
+  if (!isFinite(v)) return null;
+  return m[2] ? Math.round(v * 10000) : v;
+};
