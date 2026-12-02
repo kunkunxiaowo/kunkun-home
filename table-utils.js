@@ -72,8 +72,13 @@ window.KunkunTables.formatW = function (n) {
   }
   return String(n);
 };
+window.KunkunTables.formatCost = function (n) {
+  var v = window.KunkunTables.formatW(n);
+  return v ? v + '（we）' : '';
+};
 window.KunkunTables.parseW = function (s) {
-  s = String(s === null || s === undefined ? '' : s).trim().replace(/,/g, '');
+  s = String(s === null || s === undefined ? '' : s).trim().replace(/,/g, '')
+    .replace(/\s*（we）\s*$/i, '').replace(/\s*\(we\)\s*$/i, '');
   if (!s) return null;
   var m = s.match(/^([0-9]+(?:\.[0-9]+)?)\s*([Ww万]?)$/);
   if (!m) return null;
