@@ -25,6 +25,13 @@ window.KunkunTables = {
   nextCrownCost(baseCost, existingCount) {
     return Number(baseCost||0) * this.crownMultiplier(existingCount);
   },
+  formatLevel(level) {
+    var n=Number(level);if(!isFinite(n))return '';
+    var sign=n<0?'-':'';n=Math.abs(n);
+    if(n>=100000000)return sign+String(Math.round(n/1000000)/100).replace(/\.?0+$/,'')+'E';
+    if(n>=10000)return sign+String(Math.round(n/100)/100).replace(/\.?0+$/,'')+'W';
+    return sign+String(Math.trunc(n));
+  },
   bloodLevel(record) {
     const values=['attack','defense','health'].map(field=>record[field]);
     return values.reduce((sum,v)=>sum+Math.round(Number(v)*100),0)/100;
