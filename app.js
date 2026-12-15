@@ -74,7 +74,7 @@ $('search-form').addEventListener('submit',e=>{e.preventDefault();const q=$('nic
     seenCrowns.add(base);crownPos++;
     const ch=(data.characters||[]).find(c=>window.KunkunTables.crownBaseName(c.name)===base);
     const baseCost=ch&&ch.baseCost!==null&&ch.baseCost!==undefined?window.KunkunTables.formatCost(ch.baseCost):'';
-    const coef=crownPos<=4?1:Math.pow(2,crownPos-4);
+    const coef=crownPos<=4?1:Math.pow(2,Math.ceil((crownPos-4)/2));
     names.append(el('span',base+(baseCost?' · '+baseCost+'×'+coef:''),'chip'));
   }
 }card.append(names);const owned=(data.bloodbags||[]).filter(b=>(b.owner||'').trim()===p.nickname.trim());if(owned.length){card.append(el('p','我养的血包（'+owned.length+'）','muted'));const bags=el('div',undefined,'chips');for(const b of owned){const lv=window.KunkunTables.bloodLevel(b);bags.append(el('span',b.name+' · '+window.KunkunTables.formatLevel(lv)+'级','chip'));}card.append(bags);}else if(p.nickname.trim()){card.append(el('p','当前没有记录你的血包，办理请私信坤坤。','muted'));}if(p.note)card.append(el('p',p.note,'notice'));out.append(card);}});

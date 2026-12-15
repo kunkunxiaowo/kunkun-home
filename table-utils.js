@@ -20,7 +20,7 @@ window.KunkunTables = {
   crownMultiplier(existingCount) {
     const count=Math.max(0,Math.floor(Number(existingCount)||0));
     const next=count+1;
-    return next<=4 ? 1 : Math.pow(2,next-4);
+    return next<=4 ? 1 : Math.pow(2, Math.ceil((next-4)/2));
   },
   nextCrownCost(baseCost, existingCount) {
     return Number(baseCost||0) * this.crownMultiplier(existingCount);
